@@ -1,0 +1,4 @@
+deepmd-kit[gpu]>=2.2.0
+dpdata>=0.2.15
+numpy
+matplotlib

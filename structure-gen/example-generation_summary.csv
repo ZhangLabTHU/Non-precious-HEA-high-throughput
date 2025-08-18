@@ -1,0 +1,11 @@
+Index,Elements,DB_Path,Structures,Adsorbates
+1,Al+Cu+Ni+Pd+Zn,output/01-AlCuNiPdZn/structures.db,10,O
+2,Cr+Mn+Ni+Re+Rh,output/02-CrMnNiReRh/structures.db,10,O
+3,Cd+Ir+Pd+Rh+Zn,output/03-CdIrPdRhZn/structures.db,10,O
+4,Ag+Ir+Mo+Os+Ru,output/04-AgIrMoOsRu/structures.db,10,O
+5,Mn+Ni+Os+Pd+Rh,output/05-MnNiOsPdRh/structures.db,10,O
+6,Ag+Fe+Mn+Os+Pt,output/06-AgFeMnOsPt/structures.db,10,O
+7,Al+Au+Mo+Re+Ru,output/07-AlAuMoReRu/structures.db,10,O
+8,Ag+Fe+Mn+Os+Re,output/08-AgFeMnOsRe/structures.db,10,O
+9,Co+Cr+Cu+Mo+Pd,output/09-CoCrCuMoPd/structures.db,10,O
+10,Co+Cr+Cu+Mo+Ru,output/10-CoCrCuMoRu/structures.db,10,O
