@@ -1,7 +1,0 @@
-torch>=1.9.0
-ase>=3.22.0
-fair-chem>=1.0.0
-tensorboard
-numpy
-scipy
-pyyaml
