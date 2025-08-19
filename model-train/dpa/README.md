@@ -1,16 +1,16 @@
-# DPA2 Fine-tuning for High Entropy Alloys
+# DPA Fine-tuning for High Entropy Alloys
 
-DPA2 deep potential model fine-tuning.
+DPA deep potential model fine-tuning.
 
 ## Files
 
 - `data.npy` - Training data 
-- `config/input.json` - DPA2 configuration
-- `finetune_dpa2.py` - Main fine-tuning script
+- `config/input.json` - DPA configuration
+- `finetune_dpa.py` - Main fine-tuning script
 
 ## Output
 
-- `output/dpa2_hea.pb` - Fine-tuned model
+- `output/dpa_hea.pb` - Fine-tuned model
 - `results/` - Evaluation results
 
 ## Requirements
