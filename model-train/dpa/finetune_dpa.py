@@ -5,7 +5,7 @@ import subprocess
 import dpdata
 
 def main():
-    print("=== DPA2 Fine-tuning ===\n")
+    print("=== DPA1 Fine-tuning ===\n")
     
     if not os.path.exists("data.npy"):
         print("Error: data.npy not found.")
@@ -34,7 +34,7 @@ def main():
         subprocess.run(["dp", "train", "config/input.json"], check=True)
         print("Training completed!")
         
-        subprocess.run(["dp", "freeze", "-o", "output/dpa2_hea.pb"], check=True)
+        subprocess.run(["dp", "freeze", "-o", "output/dpa1_hea.pb"], check=True)
         
     except subprocess.CalledProcessError as e:
         print(f"Training failed: {e}")
@@ -46,7 +46,7 @@ def main():
         os.makedirs("results", exist_ok=True)
         subprocess.run([
             "dp", "test", 
-            "-m", "output/dpa2_hea.pb", 
+            "-m", "output/dpa1_hea.pb", 
             "-s", "data/valid", 
             "-d", "results/"
         ], check=True)
@@ -56,7 +56,7 @@ def main():
         print(f"Evaluation failed: {e}")
     
     print("\n=== Completed ===")
-    print("Model: output/dpa2_hea.pb")
+    print("Model: output/dpa1_hea.pb")
     print("Results: results/")
 
 if __name__ == "__main__":
