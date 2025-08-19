@@ -16,7 +16,7 @@ python hea_generator.py
 ```
 
 Follow the interactive prompts to configure:
-- Adsorbate types (clean, O, OH, H)
+- Adsorbate types (OH, H)
 - Adsorption sites (top, hollow)
 - Number of combinations
 - Structures per combination

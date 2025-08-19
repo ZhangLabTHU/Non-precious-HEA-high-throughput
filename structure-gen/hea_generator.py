@@ -33,9 +33,6 @@ class HEAGenerator:
         # Get adsorbate sites
         adsorbate_sites = {}
         for ads in adsorbates:
-            if ads == 'clean':
-                continue
-            
             print(f"\nSelect site type for {ads}:")
             for key, value in SITE_TYPES.items():
                 print(f"{key}: {value}")
@@ -109,31 +106,21 @@ class HEAGenerator:
             # Generate unique ID
             uid = f"{''.join(metals)}_{struct_idx}_{hash(str(metal_counts)) % 1000:03d}"
             
-            # Save clean structure
-            if 'clean' in adsorbates:
-                db.write(base_structure,
-                        uid=uid + "_clean",
+            # Generate adsorbate structures
+            ads_structures = self.generator.generate_adsorbate_structures(
+                base_structure, adsorbates, adsorbate_sites
+            )
+            
+            for ads_structure, site_idx, site_type, ads_type in ads_structures:
+                ads_uid = f"{uid}_{site_idx}_{site_type}_{ads_type}"
+                db.write(ads_structure,
+                        uid=ads_uid,
                         metals='+'.join(metals),
                         struct_index=struct_idx,
                         metal_counts=str(metal_counts),
-                        ads_type='clean')
-            
-            # Generate adsorbate structures
-            if len(adsorbates) > 1 or 'clean' not in adsorbates:
-                ads_structures = self.generator.generate_adsorbate_structures(
-                    base_structure, adsorbates, adsorbate_sites
-                )
-                
-                for ads_structure, site_idx, site_type, ads_type in ads_structures:
-                    ads_uid = f"{uid}_{site_idx}_{site_type}_{ads_type}"
-                    db.write(ads_structure,
-                            uid=ads_uid,
-                            metals='+'.join(metals),
-                            struct_index=struct_idx,
-                            metal_counts=str(metal_counts),
-                            ads_type=ads_type,
-                            ads_site=site_idx,
-                            site_type=site_type)
+                        ads_type=ads_type,
+                        ads_site=site_idx,
+                        site_type=site_type)
         
         return [idx, '+'.join(metals), db_path, n_structures, '+'.join(adsorbates)]
     

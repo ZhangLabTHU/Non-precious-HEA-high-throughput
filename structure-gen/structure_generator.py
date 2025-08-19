@@ -113,9 +113,6 @@ class StructureGenerator:
         
         for site_idx in TOP_SITES:
             for ads_type in adsorbates:
-                if ads_type == 'clean':
-                    continue
-                
                 if adsorbate_sites.get(ads_type) == 'top':
                     target_pos = base_structure[site_idx].position
                     ads_structure = self.add_adsorbate(base_structure, target_pos, ads_type)

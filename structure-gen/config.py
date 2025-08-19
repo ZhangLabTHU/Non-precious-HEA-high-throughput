@@ -56,10 +56,8 @@ HOLLOW_REFS = {
 }
 
 ADSORBATES = {
-    0: 'clean',
-    1: 'O',
-    2: 'OH',
-    3: 'H'
+    1: 'OH',
+    2: 'H'
 }
 
 SITE_TYPES = {
